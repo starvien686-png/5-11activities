@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Strategy & Transactions - Minimal Glass Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        /* Bilingual Display Logic */
+        body.zh-mode .lang-en { display: none !important; }
+        body:not(.zh-mode) .lang-zh { display: none !important; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', system-ui, sans-serif; 
+            background-color: #f4f4f5; 
+            margin: 0; padding: 0; 
+            color: #18181b;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .serif-heading {
+            font-family: 'Playfair Display', 'Noto Sans TC', serif;
+        }
+        body.zh-mode h1, body.zh-mode h2, body.zh-mode h3, body.zh-mode .serif-heading {
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 700;
+        }
+
+        .svg-container { width: 100%; max-width: 1200px; margin: 0 auto; display: block; position: relative; z-index: 10;}
+        
+        /* Premium Minimal Effects */
+        .node { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease; }
+        .node:hover { transform: translateY(-4px); }
+        
+        .btn-classy { 
+            transition: all 0.3s ease; 
+            cursor: pointer; 
+            background: #09090b;
+            color: #ffffff;
+            border: 1px solid #27272a;
+        }
+        .btn-classy:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
+            background: #27272a;
+        }
+        .btn-classy:active { transform: translateY(1px); }
+        
+        .btn-glass {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            color: #18181b;
+        }
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.03);
+            transform: translateY(-1px);
+        }
+
+        /* HTML Content Styling inside SVG - Light Editorial Theme */
+        .svg-html-content {
+            padding: 24px 36px;
+            color: #52525b;
+            font-size: 14.5px;
+            line-height: 1.7;
+            height: 100%;
+            box-sizing: border-box;
+            overflow: hidden; 
+        }
+        body.zh-mode .svg-html-content {
+            font-size: 15.5px; 
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+        .svg-html-content h3 { 
+            color: #09090b; 
+            font-size: 21px; 
+            font-weight: 700; 
+            margin-top: 0; 
+            margin-bottom: 16px; 
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08); 
+            padding-bottom: 12px; 
+            letter-spacing: 0.2px;
+        }
+        .svg-html-content ul { padding-left: 20px; margin-top: 8px; margin-bottom: 8px; }
+        .svg-html-content li { margin-bottom: 8px; }
+        .svg-html-content p { margin-top: 0; margin-bottom: 14px; }
+        .svg-html-content strong { color: #18181b; font-weight: 700; }
+        .svg-html-content em { color: #71717a; font-style: italic; font-family: 'Playfair Display', serif; }
+        body.zh-mode .svg-html-content em { font-family: 'Noto Sans TC', sans-serif; font-style: normal; font-weight: 500; color: #3f3f46; }
+
+        /* Audio Player Pulse Animation */
+        .is-playing { animation: pulse-soft 2s infinite; }
+        @keyframes pulse-soft { 
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.2); } 
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); } 
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); } 
+        }
+        
+        /* High-End Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+        }
+
+        /* Abstract Background Orbs */
+        .bg-orb { position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.5; z-index: -1; animation: drift 20s infinite alternate ease-in-out; }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #e0f2fe; } /* Soft Blue */
+        .orb-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #f3e8ff; } /* Soft Purple */
+        .orb-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: #fce7f3; opacity: 0.3; animation-delay: -10s; } /* Soft Pink */
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex items-center justify-center min-h-screen">
+
+    <!-- Decorative Background -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="max-w-[1200px] w-full mx-auto rounded-[2rem] overflow-hidden relative glass-panel">
+        
+        <!-- Minimal Header -->
+        <div class="p-8 md:p-12 border-b border-white/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-20">
+            <div>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-slate-500 font-semibold mb-3 lang-en">Executive Strategy Brief</p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-slate-500 font-semibold mb-3 lang-zh">高階策略簡報</p>
+                
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 serif-heading lang-en">Corporate Scope <span class="text-gray-400 italic font-light">&</span> Transactions</h1>
+                <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 serif-heading lang-zh">企業範疇與交易策略</h1>
+                
+                <p class="text-slate-600 mt-4 text-sm md:text-base font-light tracking-wide lang-en">A systematic framework of organizational boundaries and strategic value creation.</p>
+                <p class="text-slate-600 mt-4 text-sm md:text-base font-light tracking-wide lang-zh">組織邊界與策略價值創造的系統化框架。</p>
+            </div>
+            <div class="flex flex-col items-end gap-5">
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()" class="btn-glass px-5 py-2.5 rounded-full font-semibold text-xs tracking-[0.15em] flex items-center gap-2">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
+                    <span class="lang-en">繁體中文</span>
+                    <span class="lang-zh">ENGLISH</span>
+                </button>
+                <div class="text-right hidden md:block border-l border-slate-200 pl-6 py-1">
+                    <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] mb-1.5 lang-en">Source Material</p>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em] mb-1.5 lang-zh">資料來源</p>
+                    <p class="text-xs text-slate-700 font-medium tracking-wide lang-en">Confidential Handwritten Notes<br><span class="text-blue-500 font-normal">Interactive Guide Edition</span></p>
+                    <p class="text-xs text-slate-700 font-medium tracking-wide lang-zh">機密手寫筆記<br><span class="text-blue-500 font-normal">互動式指南版本</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Interactive SVG Canvas -->
+        <div class="svg-container">
+            <svg viewBox="0 0 1200 2600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <!-- Definitions -->
+                <defs>
+                    <!-- Super Soft Elegant Shadow -->
+                    <filter id="shadow-soft" x="-10%" y="-10%" width="130%" height="130%">
+                        <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#000000" flood-opacity="0.04"/>
+                    </filter>
+                    
+                    <!-- Unique Architectural Dot Grid Pattern -->
+                    <pattern id="dot-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.4"/>
+                    </pattern>
+
+                    <!-- Minimal Gradients -->
+                    <linearGradient id="gradGlassCard" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.9)"/>
+                        <stop offset="100%" stop-color="rgba(255, 255, 255, 0.6)"/>
+                    </linearGradient>
+
+                    <!-- Markers -->
+                    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                        <path d="M 0 0 L 10 5 L 0 10 z" fill="#09090b" />
+                    </marker>
+                </defs>
+
+                <!-- Architectural Background Pattern -->
+                <rect width="100%" height="100%" fill="url(#dot-grid)" />
+
+                <!-- ========================================== -->
+                <!-- AUDIO PLAYER MODULE (Y: 60)                -->
+                <!-- ========================================== -->
+                <g transform="translate(50, 60)">
+                    <rect width="1100" height="100" rx="20" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <foreignObject x="0" y="0" width="1100" height="100">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; color: #18181b;">
+                            <div style="display: flex; align-items: center; gap: 24px;">
+                                <div style="background: #ffffff; border: 1px solid rgba(0,0,0,0.05); border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#09090b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                                </div>
+                                <div>
+                                    <h2 class="lang-en" style="margin: 0; font-size: 20px; font-weight: 600; font-family: 'Playfair Display', serif; color: #09090b; letter-spacing: 0.2px;">Executive Audio Briefing</h2>
+                                    <p class="lang-en" style="margin: 4px 0 0 0; font-size: 13px; color: #71717a; font-weight: 400; letter-spacing: 0.5px;">Synthesized AI playback of strategic frameworks</p>
+                                    
+                                    <h2 class="lang-zh" style="margin: 0; font-size: 20px; font-weight: 700; color: #09090b; letter-spacing: 0.5px;">高階語音策略簡報</h2>
+                                    <p class="lang-zh" style="margin: 4px 0 0 0; font-size: 13px; color: #71717a; font-weight: 400; letter-spacing: 0.5px;">AI 語音合成播放策略框架</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 16px;">
+                                <button id="playBtn" class="btn-classy" style="padding: 14px 36px; border-radius: 30px; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">
+                                    <span class="lang-en">▶ Initialize Audio</span>
+                                    <span class="lang-zh">▶ 播放語音簡報</span>
+                                </button>
+                                <button id="stopBtn" class="btn-glass" style="padding: 14px 36px; border-radius: 30px; font-weight: 600; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; display: none;">
+                                    <span class="lang-en">■ Terminate</span>
+                                    <span class="lang-zh">■ 停止播放</span>
+                                </button>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- ========================================== -->
+                <!-- PART I: FOUNDATION (Y: 210)                -->
+                <!-- ========================================== -->
+                <text id="header-part1" x="50" y="240" font-size="26" font-family="'Playfair Display', serif" font-weight="700" fill="#000000">PART I | The Foundation of Corporate Scope</text>
+                <text id="sub-part1" x="50" y="265" font-size="14" font-weight="600" fill="#000000" letter-spacing="0.5">Establishing the theoretical boundaries and value-creation mechanisms of the firm.</text>
+
+                <!-- Box 1: Dimensions of Scope (Y: 300, Height: 480) -->
+                <g transform="translate(50, 300)" class="node">
+                    <rect width="530" height="480" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="530" height="480" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <!-- SVG Illustration (Minimal Line Art) -->
+                    <g transform="translate(265, 90)">
+                        <!-- Background Circle accent -->
+                        <circle cx="0" cy="0" r="50" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <line x1="-25" y1="15" x2="-25" y2="-35" stroke="#09090b" stroke-width="2" marker-end="url(#arrow-dark)"/>
+                        <line x1="-25" y1="15" x2="35" y2="15" stroke="#09090b" stroke-width="2" marker-end="url(#arrow-dark)"/>
+                        <line x1="-25" y1="15" x2="-45" y2="35" stroke="#09090b" stroke-width="2" marker-end="url(#arrow-dark)"/>
+                        <!-- Tiny Accent Dots -->
+                        <circle cx="-25" cy="-35" r="3" fill="#3b82f6" />
+                        <circle cx="35" cy="15" r="3" fill="#3b82f6" />
+                        <circle cx="-45" cy="35" r="3" fill="#3b82f6" />
+                        
+                        <text x="-15" y="-40" font-size="11" font-weight="700" fill="#000000" letter-spacing="1">V.I.</text>
+                        <text x="35" y="5" font-size="11" font-weight="700" fill="#000000" letter-spacing="1">H.D.</text>
+                        <text x="-48" y="25" font-size="11" font-weight="700" fill="#000000" letter-spacing="1">G.E.</text>
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="160" width="530" height="320">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3>1. Dimensions of Corporate Scope</h3>
+                                <ul>
+                                    <li><strong>Vertical Integration (V.I.):</strong> Commanding the supply chain narrative (Integration vs. Disintegration vs. Outsourcing).</li>
+                                    <li><strong>Horizontal Diversification (H.D.):</strong> Expanding influence into adjacent products or market segments.</li>
+                                    <li><strong>Geographic Expansion (G.E.):</strong> Projecting physical and operational presence across new territories.</li>
+                                </ul>
+                                <p class="mt-5 text-slate-500 text-[13px] bg-slate-50 p-3 rounded-lg border border-slate-100">Strategic scaling involves calculated outward movement along these axes to maximize control.</p>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3>1. 企業範疇的三大維度</h3>
+                                <ul>
+                                    <li><strong>垂直整合 (V.I.)：</strong> 掌控供應鏈的上下游 (整合、解構與外包策略)。</li>
+                                    <li><strong>水平多角化 (H.D.)：</strong> 將企業影響力擴展至相鄰的產品線或新市場區隔。</li>
+                                    <li><strong>地理擴張 (G.E.)：</strong> 在全新的實體地域建立營運據點與市場存在感。</li>
+                                </ul>
+                                <p class="mt-5 text-slate-500 text-[13px] bg-slate-50 p-3 rounded-lg border border-slate-100">策略性擴張涉及沿著這些軸線進行精算後的向外移動，以最大化企業控制權。</p>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- Box 2: Synergy (Y: 300, Height: 480) -->
+                <g transform="translate(620, 300)" class="node">
+                    <rect width="530" height="480" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="530" height="480" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <!-- SVG Illustration -->
+                    <g transform="translate(265, 90)">
+                        <circle cx="0" cy="0" r="50" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <line x1="-25" y1="0" x2="0" y2="-20" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3"/>
+                        <line x1="0" y1="-20" x2="25" y2="0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3"/>
+                        <line x1="25" y1="0" x2="0" y2="20" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3"/>
+                        <line x1="0" y1="20" x2="-25" y2="0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3"/>
+                        <circle cx="-25" cy="0" r="6" fill="#09090b" />
+                        <circle cx="0" cy="-20" r="6" fill="#09090b" />
+                        <circle cx="25" cy="0" r="6" fill="#09090b" />
+                        <!-- Highlighted node -->
+                        <circle cx="0" cy="20" r="8" fill="#3b82f6" /> 
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="160" width="530" height="320">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3>2. Value Creation via Synergy</h3>
+                                <p><strong>The Core Principle:</strong> The holistic value of a portfolio is strictly greater than the sum of its individual components (Σ<sub>portfolio</sub> > Σ<sub>parts</sub>).</p>
+                                <ul>
+                                    <li><strong>Related Synergy:</strong> Harmonizing existing core capabilities. <br/><em>E.g., Apple's seamless ecosystem (iPhone, iPad, MacBook).</em></li>
+                                    <li><strong>Unrelated Synergy:</strong> Penetrating entirely isolated domains to redefine market paradigms. <br/><em>E.g., The conceptual leap to the "Apple Car".</em></li>
+                                </ul>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3>2. 透過綜效創造價值</h3>
+                                <p><strong>核心原則：</strong> 企業投資組合的整體價值，必須大於各個獨立部分之總和 (1+1>2，Σ投資組合 > Σ部分)。</p>
+                                <ul>
+                                    <li><strong>相關綜效：</strong> 協調並強化現有的核心能力。<br/><em>例如：蘋果無縫接軌的生態系統 (iPhone、iPad、MacBook)。</em></li>
+                                    <li><strong>非相關綜效：</strong> 跨入完全孤立的領域，試圖重新定義市場範式。<br/><em>例如：從消費性電子跨足「蘋果汽車」的概念。</em></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- Box 3: Governance Continuum (Y: 820, Height: 320) -->
+                <g transform="translate(50, 820)" class="node">
+                    <rect width="1100" height="320" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="1100" height="320" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <!-- SVG Illustration -->
+                    <g transform="translate(0, 80)">
+                        <line x1="150" y1="0" x2="950" y2="0" stroke="#e2e8f0" stroke-width="2" />
+                        
+                        <!-- Track Nodes -->
+                        <circle cx="150" cy="0" r="6" fill="#ffffff" stroke="#09090b" stroke-width="2"/>
+                        <text id="gov-lbl-1" x="150" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">Spot Market</text>
+                        
+                        <circle cx="416" cy="0" r="6" fill="#ffffff" stroke="#09090b" stroke-width="2"/>
+                        <text id="gov-lbl-2" x="416" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">Alliances</text>
+                        
+                        <circle cx="683" cy="0" r="6" fill="#ffffff" stroke="#09090b" stroke-width="2"/>
+                        <text id="gov-lbl-3" x="683" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">Joint Ventures</text>
+                        
+                        <circle cx="950" cy="0" r="6" fill="#3b82f6" stroke="#3b82f6" stroke-width="2"/>
+                        <text id="gov-lbl-4" x="950" y="30" font-size="12" font-weight="700" text-anchor="middle" fill="#000000">M&A / Greenfield</text>
+                        
+                        <!-- Axis Labels -->
+                        <text id="gov-axis-1" x="150" y="-20" font-size="11" font-weight="700" text-anchor="middle" fill="#000000" letter-spacing="2">MARKET</text>
+
+                        <text id="gov-axis-2" x="950" y="-20" font-size="11" font-weight="700" text-anchor="middle" fill="#000000" letter-spacing="2">HIERARCHY</text>
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="140" width="1100" height="180">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content" style="columns: 2; column-gap: 60px;">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3 style="column-span: all;">3. The Governance Mode Continuum</h3>
+                                <p style="column-span: all;">Architecting the firm's structure across the spectrum of external market reliance to total internal dominion.</p>
+                                <ul>
+                                    <li><strong>Market (Low Integration):</strong> Executing Spot Market Transactions and Long-term Agreements. Optimizes for agility, sacrifices ultimate control.</li>
+                                    <li><strong>Middle Ground:</strong> Deploying Strategic Alliances bridging into Equity-based Joint Ventures.</li>
+                                    <li><strong>Hierarchy (High Integration):</strong> Operating as a monolith via Mergers & Acquisitions or Greenfield Growth. Maximum command & control.</li>
+                                </ul>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3 style="column-span: all;">3. 治理模式連續體 (Governance Continuum)</h3>
+                                <p style="column-span: all;">建構企業組織架構的光譜：從完全依賴外部市場，到實現全面的內部化控制。</p>
+                                <ul>
+                                    <li><strong>市場 (低度整合)：</strong> 執行現貨市場交易與長期合約。大幅優化靈活性，但犧牲了最終控制權。</li>
+                                    <li><strong>中間地帶：</strong> 部署非股權的「策略聯盟」，並過渡至以股權為基礎的「合資企業 (JV)」。</li>
+                                    <li><strong>層級 (高度整合)：</strong> 透過「併購」或「綠地投資」作為單一實體運作。擁有最高的指揮與控制權。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- ========================================== -->
+                <!-- PART II: TRANSACTIONS (Y: 1200)            -->
+                <!-- ========================================== -->
+                <!-- Elegant Divider -->
+                <circle cx="600" cy="1180" r="3" fill="#cbd5e1" />
+                <line x1="50" y1="1180" x2="580" y2="1180" stroke="#e2e8f0" stroke-width="1" />
+                <line x1="620" y1="1180" x2="1150" y2="1180" stroke="#e2e8f0" stroke-width="1" />
+                
+                <text id="header-part2" x="50" y="1240" font-size="26" font-family="'Playfair Display', serif" font-weight="700" fill="#000000">PART II | Corporate Transactions</text>
+                <text id="sub-part2" x="50" y="1265" font-size="14" font-weight="600" fill="#000000" letter-spacing="0.5">Tactical actions executed to definitively alter corporate scope and secure competitive asymmetry.</text>
+
+                <!-- Box 4: M&A (Y: 1310, Height: 580) -->
+                <g transform="translate(50, 1310)" class="node">
+                    <rect width="530" height="580" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="530" height="580" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <g transform="translate(265, 90)">
+                        <circle cx="0" cy="0" r="50" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <path d="M-25,15 Q-10,15 0,0 L10,10 M0,0 L-10,-10" fill="none" stroke="#09090b" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M25,15 Q10,15 0,0 L10,10 M0,0 L-10,-10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="-25" cy="15" r="4" fill="#09090b" />
+                        <circle cx="25" cy="15" r="4" fill="#94a3b8" />
+                        <circle cx="0" cy="0" r="5" fill="#3b82f6" />
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="160" width="530" height="420">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3>A. Aggressive Growth: Mergers & Acquisitions</h3>
+                                <p>Executing inorganic strategies when organic trajectory is insufficient for market dominance.</p>
+                                <ul>
+                                    <li><strong>The Mechanisms:</strong>
+                                        <ul>
+                                            <li><em>Merger:</em> Symmetrical, friendly consolidation (1+1).</li>
+                                            <li><em>Acquisition:</em> Hostile or friendly asset/stock takeover.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>The Imperative:</strong> Rapid market entry and immediate acquisition of proprietary technology.</li>
+                                    <li><strong>The Liability:</strong> Destructive failure driven by executive hubris or the Principal-Agent dilemma.</li>
+                                    <li><strong>Operational Best Practices:</strong>
+                                        <ul>
+                                            <li><em>Due Diligence:</em> Skeptical, microscopic vetting of all financial claims.</li>
+                                            <li><em>Post-Merger Integration:</em> Rigorous <strong>80/20 focus</strong> solely on high-yield, value-creating synergies.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3>A. 積極成長：併購 (M&A)</h3>
+                                <p>當內部有機成長速度不足以主導市場時，執行非有機的擴張策略。</p>
+                                <ul>
+                                    <li><strong>運作機制：</strong>
+                                        <ul>
+                                            <li><em>合併 (Merger)：</em> 對等的、友好的企業整合 (1+1)。</li>
+                                            <li><em>收購 (Acquisition)：</em> 善意或惡意的資產與股權收購。</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>策略目標：</strong> 快速進入全新市場，並立即取得專利技術。</li>
+                                    <li><strong>潛在風險：</strong> 因高階主管的傲慢 (Hubris) 或代理人問題 (為圖私利) 導致的毀滅性失敗。</li>
+                                    <li><strong>執行最佳實務：</strong>
+                                        <ul>
+                                            <li><em>盡職調查 (Due Diligence)：</em> 保持懷疑態度，對所有宣稱進行顯微鏡級的深入審查。</li>
+                                            <li><em>併購後整合 (Integration)：</em> 嚴格遵守 <strong>80/20 法則</strong>，僅專注於高回報、能真正創造價值的綜效。</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- Box 5: Alliances (Y: 1310, Height: 580) -->
+                <g transform="translate(620, 1310)" class="node">
+                    <rect width="530" height="580" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="530" height="580" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <g transform="translate(265, 90)">
+                        <circle cx="0" cy="0" r="50" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <circle cx="-12" cy="0" r="18" fill="none" stroke="#09090b" stroke-width="2"/>
+                        <circle cx="12" cy="0" r="18" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                        <path d="M0,-12 A18,18 0 0,0 0,12" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="160" width="530" height="420">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3>B. Cooperative Advantage: Strategic Alliances</h3>
+                                <p>Leveraging shared resources without assuming the total burden of ownership or liability.</p>
+                                <ul>
+                                    <li><strong>Alliance Typology:</strong>
+                                        <ul>
+                                            <li>Relational contracts & Licensing</li>
+                                            <li>Equity alliances</li>
+                                            <li>Formalized Joint Ventures (JV)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Strategic Rationale:</strong>
+                                        <ul>
+                                            <li>Accelerated access to restricted capabilities/markets.</li>
+                                            <li>Drastic reduction in asset commitment, ensuring high operational agility.</li>
+                                            <li>Dictating and building common industry standards.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Inherent Risks:</strong> 
+                                        <br/>Inadvertent transfer of proprietary IP to future competitors; severe friction arising from incompatible corporate cultures.</li>
+                                </ul>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3>B. 合作優勢：策略聯盟</h3>
+                                <p>在不承擔全部所有權或負債重擔的情況下，靈活利用共享資源。</p>
+                                <ul>
+                                    <li><strong>聯盟類型：</strong>
+                                        <ul>
+                                            <li>關係契約與授權 (Licensing)</li>
+                                            <li>股權聯盟 (Equity alliances)</li>
+                                            <li>正式的合資企業 (Joint Ventures)</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>策略理由：</strong>
+                                        <ul>
+                                            <li>加速取得受限的核心能力或新市場。</li>
+                                            <li>大幅降低資產投入的承諾，確保高度的營運彈性。</li>
+                                            <li>共同主導並建立統一的產業標準。</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>潛在風險：</strong> 
+                                        <br/>無意中將專有的智慧財產權 (IP) 轉移給未來的競爭對手；因企業文化不相容而產生嚴重的管理摩擦。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- Box 6: Divestitures (Y: 1930, Height: 480) -->
+                <g transform="translate(50, 1930)" class="node">
+                    <rect width="1100" height="480" rx="16" fill="url(#gradGlassCard)" stroke="#ffffff" stroke-width="2" filter="url(#shadow-soft)"/>
+                    <rect width="1100" height="480" rx="16" fill="transparent" stroke="rgba(0,0,0,0.03)" stroke-width="1" />
+                    
+                    <g transform="translate(550, 90)">
+                        <circle cx="0" cy="0" r="50" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+                        <path d="M0,0 L0,-25 A25,25 0 1,1 -25,0 Z" fill="#e2e8f0" />
+                        <path d="M-6,-6 L-6,-31 A25,25 0 0,0 -31,-6 Z" fill="#09090b" />
+                        <line x1="-20" y1="-20" x2="-6" y2="-6" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2"/>
+                        <circle cx="-18" cy="-18" r="3" fill="#3b82f6" />
+                    </g>
+                    
+                    <!-- HTML Content -->
+                    <foreignObject x="0" y="160" width="1100" height="320">
+                        <div xmlns="http://www.w3.org/1999/xhtml" class="svg-html-content" style="columns: 2; column-gap: 60px;">
+                            <!-- English -->
+                            <div class="lang-en">
+                                <h3 style="column-span: all;">C. Value Preservation: Divestitures</h3>
+                                <p style="column-span: all;">Surgically excising portions of the corporate portfolio to eliminate drag and restore core focus.</p>
+                                <ul>
+                                    <li><strong>The Divestiture Rationale:</strong>
+                                        <ul>
+                                            <li>Liquidity generation for the parent holding.</li>
+                                            <li>Amputation of low-margin units and mitigation of unquantifiable liabilities.</li>
+                                            <li>Elimination of entities exhibiting zero strategic fit or negative synergy.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Execution Modes (Capital vs. Control):</strong>
+                                        <ul>
+                                            <li><em>Direct Sale:</em> Complete liquidation of a unit for immediate cash flow.</li>
+                                            <li><em>Carve-out:</em> Monetizing a minority stake via public markets.</li>
+                                            <li><em>Spin-off:</em> Distributing new entity shares proportionately to existing shareholders.</li>
+                                            <li><em>Split-off:</em> Forcing a targeted exchange of parent stock for new entity stock.</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Historical Context (Xerox PARC):</strong> Invented the GUI but suffered commercial paralysis. Divestiture grants radically innovative units the autonomy necessary to aggressively pursue unproven business models.</li>
+                                </ul>
+                            </div>
+                            <!-- Traditional Chinese -->
+                            <div class="lang-zh">
+                                <h3 style="column-span: all;">C. 價值保存：撤資 (Divestitures)</h3>
+                                <p style="column-span: all;">以外科手術般的精準度切割企業版圖，消除拖累並恢復對核心業務的專注。</p>
+                                <ul>
+                                    <li><strong>撤資的策略理由：</strong>
+                                        <ul>
+                                            <li>為母公司創造流動性並籌集資金。</li>
+                                            <li>切割低利潤的事業部，並降低不可量化的風險與負債。</li>
+                                            <li>消除缺乏策略契合度或產生「負綜效」的實體單位。</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>執行模式 (資本現金流 ↔ 股權控制)：</strong>
+                                        <ul>
+                                            <li><em>出售 (Sell)：</em> 直接出售單位以換取立即的現金流。</li>
+                                            <li><em>拆分上市 (Carve-out)：</em> 母公司將子公司少數股權出售給公眾市場。</li>
+                                            <li><em>分拆 (Spin-off)：</em> 將新實體的股份按比例分配給現有股東。</li>
+                                            <li><em>換股分立 (Split-off)：</em> 股東以母公司股票交換新實體的股票。</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>歷史案例 (全錄 PARC)：</strong> 成功發明了圖形使用者介面 (GUI)，卻難以商業化。撤資能賦予高度創新的單位必要的自主權，去積極追求未經證實的全新商業模式。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </foreignObject>
+                </g>
+
+                <!-- ========================================== -->
+                <!-- FOOTER & INTERACTIVE PROFILE (Y: 2460)     -->
+                <!-- ========================================== -->
+                <g transform="translate(50, 2460)">
+                    <line x1="0" y1="0" x2="1100" y2="0" stroke="#e2e8f0" stroke-width="1"/>
+                    
+                    <foreignObject x="0" y="30" width="500" height="60">
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="display: flex; align-items: center; gap: 24px; height: 100%;">
+                            <button id="profileBtn" class="btn-glass" style="border-radius: 8px; padding: 10px 24px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px;">
+                                👤 Vicky / 楊慧賢
+                            </button>
+                            <span class="lang-en" style="font-size: 11px; color: #a1a1aa; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">
+                                ← Access Profile Data
+                            </span>
+                            <span class="lang-zh" style="font-size: 11px; color: #a1a1aa; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">
+                                ← 點擊查看學生檔案
+                            </span>
+                        </div>
+                    </foreignObject>
+                </g>
+
+            </svg>
+        </div>
+    </div> <!-- End main wrapper -->
+
+    <!-- ========================================== -->
+    <!-- HTML MODAL OVERLAY FOR DATA PROFILE        -->
+    <!-- ========================================== -->
+    <div id="profileModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4" style="background: rgba(255,255,255,0.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
+        <div class="bg-white/90 rounded-[24px] shadow-2xl w-full max-w-md overflow-hidden transform scale-95 transition-transform duration-400 border border-white" id="modalCard" style="box-shadow: 0 40px 80px -20px rgba(0,0,0,0.1);">
+            <div class="border-b border-gray-100 p-8 relative bg-gray-50/50">
+                <button id="topCloseBtn" class="absolute top-6 right-6 text-gray-400 hover:text-gray-900 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <div class="flex items-center gap-5">
+                    <div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-serif font-bold shadow-md" style="background: #09090b;">
+                        V
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-serif font-bold text-gray-900 tracking-wide">Vicky</h2>
+                        <h3 class="text-gray-500 text-sm tracking-widest uppercase mt-1 font-medium">楊慧賢</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="p-8 space-y-6 bg-white">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-4">
+                    <span class="text-gray-400 text-xs font-bold uppercase tracking-widest lang-en">ID Number</span>
+                    <span class="text-gray-400 text-xs font-bold tracking-widest lang-zh">學號</span>
+                    <span class="text-gray-900 font-mono text-lg font-medium">112212060</span>
+                </div>
+                <div class="flex flex-col border-b border-gray-100 pb-4 gap-1.5">
+                    <span class="text-gray-400 text-xs font-bold uppercase tracking-widest lang-en">Department</span>
+                    <span class="text-gray-400 text-xs font-bold tracking-widest lang-zh">系所</span>
+                    <span class="text-gray-900 font-medium lang-en">國企三 (Intl. Business, Jr.)</span>
+                    <span class="text-gray-900 font-medium lang-zh">國際企業學系 三年級</span>
+                </div>
+                <div class="pt-2">
+                    <div class="bg-slate-50 border border-slate-100 rounded-[16px] p-5 w-full">
+                        <span class="block text-[10px] text-blue-500 uppercase tracking-widest mb-2 font-bold lang-en">Active Subject</span>
+                        <span class="block text-[10px] text-blue-500 tracking-widest mb-2 font-bold lang-zh">今日課程主題</span>
+                        <span class="font-serif text-gray-800 italic text-lg tracking-wide lang-en">"Corporate Scope & Transactions"</span>
+                        <span class="font-serif text-gray-800 italic text-lg tracking-wide lang-zh">「企業範疇與交易策略」</span>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 text-center bg-gray-50/80">
+                <button id="closeModalBtn" class="btn-classy w-full py-3.5 rounded-[12px] text-xs font-bold tracking-widest uppercase">
+                    <span class="lang-en">Close Briefing</span>
+                    <span class="lang-zh">關閉檔案</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Transcripts for Audio Engine -->
+    <div id="transcript-en" class="hidden">
+        Welcome Vicky to the Executive Audio Briefing on Corporate Scope and Transactions. Let us synthesize the strategic frameworks. At the highest level, we begin with Corporate Scope. Imagine a three-dimensional axis plotting a company's operational boundaries. The Y-axis represents Vertical Integration. The X-axis represents Horizontal Diversification. And the Z-axis represents Geographic Expansion. Synergy dictates that a business portfolio's holistic value is strictly greater than the sum of its individual components. To manage this scope, firms operate along a Governance Mode Continuum. On one extreme, the open Market. On the exact opposite extreme, Hierarchy, meaning full internal integration. In the middle sit Strategic Alliances. This brings us to tactical Corporate Transactions: Aggressive Growth, Cooperative Advantage, and Value Preservation. Growth is achieved through Mergers and Acquisitions to rapidly seize new markets. Cooperation is executed through Alliances like Joint Ventures. Finally, Value Preservation is done through surgical Divestitures to raise liquidity or ruthlessly refocus on the core mandate. Mastering these levers builds an unstoppable competitive asymmetry. End of briefing.
+    </div>
+
+    <div id="transcript-zh" class="hidden">
+        歡迎 Vicky 收聽企業範疇與交易的高階語音簡報。讓我們整合這些策略框架。首先是企業範疇，想像一個描繪公司營運邊界的三維座標軸。Y軸代表垂直整合，X軸代表水平多角化，而Z軸則是地理擴張。綜效的原則指出，企業投資組合的整體價值，必定大於個別部分的總和。為了管理這個範疇，企業在「治理模式連續體」上運作。一端是開放市場，另一端則是層級化，也就是完全的內部整合。位於中間的則是策略聯盟。這引導我們進入戰術性的企業交易：積極成長、合作優勢與價值保存。透過「併購」實現成長，以快速奪取新市場；透過合資等「策略聯盟」執行合作；最後，透過精準的「撤資」來保存價值、籌集資金，或無情地重新聚焦於核心目標。掌握這些槓桿，將建立無可阻擋的競爭優勢。簡報結束。
+    </div>
+
+    <!-- Interactive Logic -->
+    <script>
+        // --- BILINGUAL TOGGLE LOGIC ---
+        let isZhMode = false;
+        
+        const svgTranslations = {
+            'header-part1': { en: 'PART I | The Foundation of Corporate Scope', zh: '第一部分 | 企業範疇的基礎' },
+            'sub-part1': { en: 'Establishing the theoretical boundaries and value-creation mechanisms of the firm.', zh: '確立企業的理論邊界與價值創造機制。' },
+            'header-part2': { en: 'PART II | Corporate Transactions', zh: '第二部分 | 企業交易與策略執行' },
+            'sub-part2': { en: 'Tactical actions executed to definitively alter corporate scope and secure competitive asymmetry.', zh: '執行戰術性行動以明確改變企業範疇，確保不對稱的競爭優勢。' },
+            'gov-lbl-1': { en: 'Spot Market', zh: '現貨市場' },
+            'gov-lbl-2': { en: 'Alliances', zh: '策略聯盟' },
+            'gov-lbl-3': { en: 'Joint Ventures', zh: '合資企業 (JV)' },
+            'gov-lbl-4': { en: 'M&A / Greenfield', zh: '併購 / 綠地投資' },
+            'gov-axis-1': { en: 'MARKET', zh: '市場' },
+            'gov-axis-2': { en: 'HIERARCHY', zh: '層級 / 內部化' }
+        };
+
+        function toggleLanguage() {
+            isZhMode = !isZhMode;
+            if(isZhMode) {
+                document.body.classList.add('zh-mode');
+            } else {
+                document.body.classList.remove('zh-mode');
+            }
+
+            // Update single SVG text nodes via JS to avoid duplication/ghosting
+            for (const id in svgTranslations) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = isZhMode ? svgTranslations[id].zh : svgTranslations[id].en;
+                }
+            }
+
+            if (synth.speaking) { synth.cancel(); resetUI(); }
+        }
+
+        // --- MODAL LOGIC ---
+        const modal = document.getElementById('profileModal');
+        const modalCard = document.getElementById('modalCard');
+        const profileBtn = document.getElementById('profileBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const topCloseBtn = document.getElementById('topCloseBtn');
+
+        function toggleProfileModal() {
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modalCard.classList.remove('scale-95');
+                    modalCard.classList.add('scale-100');
+                }, 10);
+            } else {
+                modalCard.classList.remove('scale-100');
+                modalCard.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 400); 
+            }
+        }
+
+        profileBtn.addEventListener('click', toggleProfileModal);
+        closeModalBtn.addEventListener('click', toggleProfileModal);
+        topCloseBtn.addEventListener('click', toggleProfileModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) toggleProfileModal(); });
+
+        // --- AUDIO LOGIC ---
+        const playBtn = document.getElementById('playBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        let synth = window.speechSynthesis;
+        let utterance = null;
+
+        function initAudio() {
+            const transcriptId = isZhMode ? 'transcript-zh' : 'transcript-en';
+            const textToSpeak = document.getElementById(transcriptId).innerText;
+            utterance = new SpeechSynthesisUtterance(textToSpeak);
+            
+            let voices = synth.getVoices();
+            if (isZhMode) {
+                let zhVoice = voices.find(v => v.lang.includes('zh-TW')) || voices.find(v => v.lang.includes('zh'));
+                if(zhVoice) utterance.voice = zhVoice;
+                utterance.rate = 0.95; 
+            } else {
+                let enVoice = voices.find(v => v.name.includes('Premium')) || voices.find(v => v.name.includes('Google US English')) || voices[0];
+                if(enVoice) utterance.voice = enVoice;
+                utterance.rate = 0.92; 
+            }
+            utterance.pitch = 0.95; 
+            utterance.onend = resetUI;
+            utterance.onerror = resetUI;
+        }
+
+        function resetUI() {
+            playBtn.querySelector('.lang-en').innerText = '▶ Initialize Audio';
+            playBtn.querySelector('.lang-zh').innerText = '▶ 播放語音簡報';
+            playBtn.classList.remove('is-playing');
+            stopBtn.style.display = 'none';
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                playBtn.querySelector('.lang-en').innerText = '▶ Resume Audio';
+                playBtn.querySelector('.lang-zh').innerText = '▶ 繼續播放';
+                playBtn.classList.remove('is-playing');
+            } else if (synth.paused) {
+                synth.resume();
+                playBtn.querySelector('.lang-en').innerText = '⏸ Pause Audio';
+                playBtn.querySelector('.lang-zh').innerText = '⏸ 暫停播放';
+                playBtn.classList.add('is-playing');
+            } else {
+                initAudio();
+                synth.speak(utterance);
+                playBtn.querySelector('.lang-en').innerText = '⏸ Pause Audio';
+                playBtn.querySelector('.lang-zh').innerText = '⏸ 暫停播放';
+                playBtn.classList.add('is-playing');
+                stopBtn.style.display = 'block';
+            }
+        });
+
+        stopBtn.addEventListener('click', () => { synth.cancel(); resetUI(); });
+        if (speechSynthesis.onvoiceschanged !== undefined) { speechSynthesis.onvoiceschanged = () => {}; }
+    </script>
+</body>
+</html>
